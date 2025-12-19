@@ -1,0 +1,7 @@
+I want to build an app "Vedanta Guide" that will guide people new to vedanta. This are the prototype features which i want.
+1)  a prompt input which will take questions from users and a toggle to select output language 
+2) a Knowldge graph or anything suitable for this project in the backend made out of mainly youtube videos content and the app should use that to give output (The contents are in english and hindi so a way to manage that)
+3) a highly structured output that will give references to youtube content at specific timestamps where the question is addressed along with option to play the video in the app 
+4) finally output the overall summary of the output and address the misconception that led them to ask this question 
+
+I want to build an full stack web app and fully deploy it on my vps 

@@ -1,0 +1,61 @@
+This summary provides a complete technical map of your "Vedanta Guide" project. You can copy and save this to provide context for future development sessions.
+
+---
+
+## 🎯 Project Objectives
+
+The **Vedanta Guide** is a full-stack GraphRAG (Retrieval-Augmented Generation) application designed to mentor newcomers in Vedantic philosophy.
+
+1. **Educational Mentorship:** Provide high-fidelity answers to beginner questions using authentic Vedantic content.
+2. **Multilingual Support:** Seamlessly handle queries and content in both English and Hindi.
+3. **Knowledge-Graph Logic:** Use a Neo4j backend to "connect the dots" between philosophical concepts, scriptures, and teachers.
+4. **Evidence-Based Answers:** Link every AI response to specific YouTube video timestamps, allowing users to verify and watch the source in-app.
+5. **Pedagogical Feedback:** Explicitly address common misconceptions in the output to guide the user's understanding effectively.
+
+---
+
+## 📁 Full File Structure & Roles
+
+```text
+vedanta_guide/
+├── vedanta/                    # FRONTEND (Next.js 15)
+│   ├── src/app/
+│   │   ├── components/
+│   │   │   └── VideoPlayer.tsx # Logic for YouTube IFrame API with start-time control.
+│   │   ├── page.tsx           # Main Chat UI: Prompt input, language toggle, and result display.
+│   │   └── layout.tsx         # Global styling and metadata configuration.
+│   ├── public/                 # Static assets (icons, images).
+│   └── package.json            # Frontend dependencies (react-youtube, lucide-react).
+│
+├── backend/                    # BACKEND (Python 3.12 + FastAPI)
+│   ├── .env                    # Secrets: API keys (Gemini), Neo4j URI, and passwords.
+│   ├── main.py                 # FastAPI Server: Orchestrates the RAG pipeline and CORS.
+│   ├── ingest_video.py         # Data Engine: Scrapes YouTube transcripts or transcribes audio via Whisper.
+│   ├── extract_graph.py        # Graph Engine: Batches transcript data and uses Gemini to extract Neo4j nodes/edges.
+│   ├── build_initial_graph.py  # Utility: One-click script to process a URL and update the Knowledge Graph.
+│   ├── requirements.txt        # Backend dependencies (FastAPI, LangChain, Neo4j, yt-dlp).
+│   └── venv/                   # Python Virtual Environment for package isolation.
+│
+├── data_backups/               # DATA (Intermediate Storage)
+│   ├── raw_data.json           # Raw transcript output from the ingestion engine.
+│   └── temp_transcript.json    # Local checkpoint for the current video being processed.
+│
+└── docker-compose.yml          # DEPLOYMENT (Production)
+    └── (Planned) Configuration for containerizing the Next.js, FastAPI, and Neo4j services.
+
+```
+
+---
+
+## 🧠 Core Pipeline Logic
+
+* **Step 1 (Ingestion):** `yt-dlp` + `Whisper` → Extracts text with sub-second timestamps.
+* **Step 2 (Extraction):** `Gemini 1.5 Flash` + `Neo4j` → Maps text to entities (Concept, Misconception, Teacher).
+* **Step 3 (Retrieval):** `GraphCypherQAChain` → Converts user questions into Cypher queries to find relevant graph paths.
+* **Step 4 (Generation):** `Gemini 1.5 Flash` → Synthesizes the final JSON response for the frontend (Summary, Misconception, Video ID).
+
+---
+
+**You are currently at Step 4 (Pipeline Refinement).** Your backend is ready to query the graph, and your frontend is ready to display the results.
+
+**Ready to move to Step 6: Containerization and VPS Deployment?**

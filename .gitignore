@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+vedanta/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -11,14 +11,14 @@
 !.yarn/versions
 
 #venv
-venv/
+backend/venv/
 
 # testing
 /coverage
 
 # next.js
-/.next/
-/out/
+vedanta/.next/
+vedanta/out/
 
 # production
 /build
@@ -42,3 +42,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+backend/__pycache__/
