@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+langchain-google-genai
+python-dotenv
+chromadb
+langchain-huggingface
+gunicorn
+sentence-transformers
+torch
+sentencepiece

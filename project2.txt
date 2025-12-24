@@ -1,0 +1,53 @@
+This summary provides a complete technical map of your "Vedanta Guide" project's current VectorRAG architecture.
+
+---
+
+## 🎯 Project Objectives
+
+The **Vedanta Guide** is a full-stack VectorRAG (Retrieval-Augmented Generation) application designed to mentor newcomers in Vedantic philosophy using high-quality curated summaries.
+
+1. **Curated Mentorship:** Provide deep, accurate answers to beginner questions using manually vetted Vedantic summaries.
+2. **Multilingual Support:** Handle queries and content in both English and Hindi.
+3. **Vector-Search Logic:** Use ChromaDB to perform semantic searches across thousands of transcript segments to find the most relevant teachings.
+4. **Evidence-Based Answers:** Link every AI response to specific YouTube video timestamps, allowing users to verify and watch the source in-app.
+5. **Efficiency:** Use localized embedding models (HuggingFace) to minimize latency and API costs while maintaining high retrieval quality.
+
+---
+
+## 📁 Full File Structure & Roles
+
+```text
+vedanta_guide/
+├── vedanta/                    # FRONTEND (Next.js 15)
+│   ├── src/app/
+│   │   ├── components/
+│   │   │   └── VideoPlayer.tsx # Custom YouTube player with timestamp seeking.
+│   │   ├── page.tsx           # Chat interface with language selection and source links.
+│   │   └── layout.tsx         # Global fonts (Inter, Outfit) and metadata.
+│   └── package.json            # Deps: react-youtube, lucide-react.
+│
+├── backend/                    # BACKEND (Python 3.12 + FastAPI)
+│   ├── main.py                 # FastAPI Server: Orchestrates ChromaDB search and Gemini synthesis.
+│   ├── vector_service.py       # Vector Engine: Manages ChromaDB and HuggingFace Local Embeddings.
+│   ├── ingest_summary.py       # Data Engine: Regex-based parsing of timestamps and bulk ingestion.
+│   ├── ingest_queue.json       # Ingestion Buffer: Stores raw summaries before they are indexed.
+│   ├── summaries/              # Backup: JSON-formatted segments for every processed video.
+│   ├── chroma_db/              # Database: Persistent storage for vector embeddings.
+│   └── requirements.txt        # Deps: FastAPI, ChromaDB, langchain-huggingface, langchain-google-genai.
+│
+└── project2.txt                # Current Architecture Documentation.
+```
+
+---
+
+## 🧠 Core Pipeline Logic
+
+* **Step 1 (Ingestion):** `ingest_summary.py` parses raw text into segments (e.g., "Health and well-being (8:37-10:29)") and calculates exact start-seconds.
+* **Step 2 (Storage):** `all-MiniLM-L6-v2` (Local Embeddings) → Converts segments into vectors and stores them in `ChromaDB` for persistent retrieval.
+* **Step 3 (Retrieval):** User asks a question → `VectorService` finds the top 3 most relevant segments using semantic similarity.
+* **Step 4 (Generation):** `Gemini 1.5/2.0 Flash Lite` → Synthesizes a structured JSON response containing a summary, a misconception, and a citation link with a timestamp.
+
+---
+
+**Current Status: System fully functional on VectorRAG.**
+**Next Milestone: Multi-video synthesis and advanced conversation memory.**

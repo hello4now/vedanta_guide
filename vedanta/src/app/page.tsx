@@ -13,7 +13,8 @@ export default function VedantaGuide() {
   
   try {
     // 1. Call your FastAPI Backend
-    const response = await fetch("http://localhost:8000/ask", {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+    const response = await fetch(`${apiUrl}/ask`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
